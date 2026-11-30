@@ -62,9 +62,6 @@
   transform: translateY(calc(var(--hero-progress, 0) * 60px));
   opacity: calc(1 - var(--hero-progress, 0) * 1.6);
 }
-.hero-scrollcue {
-  opacity: calc(1 - var(--hero-progress, 0) * 2.2);
-}
 
 /* ---------- fotos de las actividades ---------- */
 /* Inclinación según la posición en pantalla (--tilt de -1 a 1). */
@@ -123,8 +120,7 @@
 /* Menos movimiento: sin efectos atados al scroll. */
 @media (prefers-reduced-motion: reduce) {
   .hero-content,
-  .hero-board,
-  .hero-scrollcue {
+  .hero-board {
     opacity: 1;
   }
   .hero-content,

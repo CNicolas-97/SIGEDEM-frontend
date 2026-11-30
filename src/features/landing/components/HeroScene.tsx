@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import backgroundImage from '@/assets/landing/hero-background.webp';
 import maskImage from '@/assets/landing/hero-mask.png';
 import {
@@ -6,7 +6,6 @@ import {
   VERTEX_SHADER,
   getFraming,
 } from '@/features/landing/components/heroScene.shaders.ts';
-import { cn } from '@/shared/lib/cn.ts';
 
 // QUÉ ES: la escena animada de fondo del hero, dibujada con WebGL2.
 // NIVEL: pieza EXTRA de aprendizaje (WebGL2/GLSL), independiente de los
@@ -73,8 +72,6 @@ const TILT_RANGE_DEG = 30;
 
 export function HeroScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  // Si la persona ya deslizó o giró el celular, el aviso "deslizá" se va.
-  const [hasPanned, setHasPanned] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -192,7 +189,6 @@ export function HeroScene() {
       const dx = (event.clientX - dragStartX) / canvas.clientWidth;
       // Se limita el total (dedo + giro) y el dedo se queda con su parte.
       dragPan = clampPan(dragStartPan + tiltPan - dx * w) - tiltPan;
-      if (Math.abs(dx) > 0.02) setHasPanned(true);
     }
     function handlePointerEnd() {
       dragStartX = null;
@@ -210,7 +206,6 @@ export function HeroScene() {
         Math.max(-1, (event.gamma - tiltBase) / TILT_RANGE_DEG)
       );
       tiltPan = ratio * ((high - low) / 2);
-      if (Math.abs(ratio) > 0.15) setHasPanned(true);
     }
     // En iPhone el giroscopio pide permiso con un cartel del sistema
     // (requestPermission); ahí no lo usamos y queda solo el dedo. Con
@@ -308,23 +303,11 @@ export function HeroScene() {
 
   // aria-hidden: es decoración, no aporta información a un lector de pantalla.
   // Ocupa todo su contenedor: en Hero, el hero entero.
-  // El aviso solo se ve en celular (hasta 860px) y se va al primer uso.
   return (
-    <>
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 z-1 block size-full"
-        aria-hidden="true"
-      />
-      <p
-        className={cn(
-          'pointer-events-none absolute inset-x-0 bottom-[118px] z-1 mx-auto w-fit rounded-full bg-ink/70 px-3.5 py-1.5 text-[13px] font-semibold text-cream backdrop-blur-[4px] transition-opacity duration-600 tablet:hidden',
-          hasPanned && 'opacity-0'
-        )}
-        aria-hidden="true"
-      >
-        ↔ Deslizá para ver todo el complejo
-      </p>
-    </>
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 z-1 block size-full"
+      aria-hidden="true"
+    />
   );
 }
