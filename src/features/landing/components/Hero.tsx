@@ -26,7 +26,7 @@ function revealOrder(index: number) {
 export function Hero({ activities, now }: HeroProps) {
   // El hero ya está en pantalla al abrir la página: se arma enseguida,
   // pieza por pieza. Primero la escena, después cada palabra del título,
-  // el texto, los botones, la indicación de bajar y el tablero de horarios.
+  // el texto, los botones y el tablero de horarios.
   const [sectionRef, inView] = useInView<HTMLElement>(0.1);
   const afterTitle = 1 + TITLE_WORDS.length;
 
@@ -74,20 +74,29 @@ export function Hero({ activities, now }: HeroProps) {
         >
           Para la juventud tucumana
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-[clamp(18px,3vw,30px)]">
+        {/* Hasta 479px los botones van uno abajo del otro, del mismo ancho. */}
+        <div className="flex flex-wrap items-center justify-center gap-[clamp(18px,3vw,30px)] max-[479px]:flex-col max-[479px]:gap-3.5">
           {/* Cada botón va en un span que aparece: el link queda libre
-              para su propio movimiento al pasar el mouse. */}
-          <span className="reveal" style={revealOrder(afterTitle + 1)}>
+              para su propio movimiento al pasar el mouse.
+              inline-block: un <a> es inline y, si el texto pasa a dos
+              líneas, el borde se dibuja cortado; así se porta como caja. */}
+          <span
+            className="reveal max-[479px]:w-full max-[479px]:max-w-[300px]"
+            style={revealOrder(afterTitle + 1)}
+          >
             <a
-              className="rounded-full bg-pool px-[34px] py-[15px] text-[16.5px] font-bold text-cream transition-[translate,background-color] duration-160 ease-[ease] hover:-translate-y-0.5 hover:bg-pool-hover focus-visible:-translate-y-0.5 focus-visible:bg-pool-hover"
+              className="inline-block rounded-full bg-pool px-[34px] text-center max-[479px]:block max-[479px]:px-5 py-[15px] text-[16.5px] font-bold text-cream transition-[translate,background-color] duration-160 ease-[ease] hover:-translate-y-0.5 hover:bg-pool-hover focus-visible:-translate-y-0.5 focus-visible:bg-pool-hover"
               href="#pasos"
             >
               Sacar el abono
             </a>
           </span>
-          <span className="reveal" style={revealOrder(afterTitle + 2)}>
+          <span
+            className="reveal max-[479px]:w-full max-[479px]:max-w-[300px]"
+            style={revealOrder(afterTitle + 2)}
+          >
             <a
-              className="rounded-full border-2 border-pool px-8 py-[13px] text-[16.5px] font-bold text-pool transition-[translate,background-color,color] duration-500 ease-[ease] hover:-translate-y-0.5 hover:bg-pool hover:text-cream focus-visible:-translate-y-0.5 focus-visible:bg-pool focus-visible:text-cream"
+              className="inline-block rounded-full border-2 border-pool px-8 text-center max-[479px]:block max-[479px]:px-5 py-[13px] text-[16.5px] font-bold text-pool transition-[translate,background-color,color] duration-500 ease-[ease] hover:-translate-y-0.5 hover:bg-pool hover:text-cream focus-visible:-translate-y-0.5 focus-visible:bg-pool focus-visible:text-cream"
               href="#natacion"
             >
               Ver qué hay en el complejo
@@ -96,27 +105,11 @@ export function Hero({ activities, now }: HeroProps) {
         </div>
       </div>
 
-      {/* hero-scrollcue (landing.css): se desvanece al bajar.
-          Va a una distancia fija del borde de abajo y los botones van
-          centrados: con menos de 860px de alto se encima a los botones, así
-          que en esas pantallas se oculta. */}
-      <div className="hero-scrollcue absolute bottom-[calc(9vh+74px)] left-1/2 z-3 flex -translate-x-1/2 items-center gap-2.5 text-[12.5px] tracking-[0.03em] text-pool-faint max-tablet:hidden [@media(max-height:859px)]:hidden">
-        {/* La pieza que aparece es este span: el div de afuera ya usa
-            translate para centrarse. */}
-        <span
-          className="reveal flex items-center gap-2.5"
-          style={revealOrder(afterTitle + 3)}
-        >
-          <span className="block h-0.5 w-[34px] origin-left animate-pull bg-current" />{' '}
-          Entrá al complejo
-        </span>
-      </div>
-
       {/* El tablero de horarios aparece último. El envoltorio ocupa todo el
           hero sin tapar los clicks; el tablero se ubica igual que antes. */}
       <div
         className="reveal pointer-events-none absolute inset-0 z-4 [&>*]:pointer-events-auto"
-        style={revealOrder(afterTitle + 4)}
+        style={revealOrder(afterTitle + 3)}
       >
         <TodayBoard activities={activities} now={now} />
       </div>

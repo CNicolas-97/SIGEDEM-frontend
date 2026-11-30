@@ -47,18 +47,6 @@
 
   /* Curva única de movimiento (600ms): giro de las tarjetas, cifras y líneas. */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --animate-pull: pull 2.4s ease-in-out infinite;
-
-  @keyframes pull {
-    0%,
-    100% {
-      transform: scaleX(0.3);
-    }
-    50% {
-      transform: scaleX(1);
-    }
-  }
 }
 
 /* Colores que cambian en tiempo de ejecución. Con "inline" la utilidad usa

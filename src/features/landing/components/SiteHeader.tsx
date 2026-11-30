@@ -50,7 +50,10 @@ export function SiteHeader({ links, cta }: SiteHeaderProps) {
       </nav>
       {/* Solo en celular (tablet:hidden lo oculta desde 860px): es la forma
           de llegar al formulario cuando la navegación no se ve. */}
-      <Button to={cta.to} className="px-[18px] py-2.5 tablet:hidden">
+      <Button
+        to={cta.to}
+        className="whitespace-nowrap px-[18px] py-2.5 max-[359px]:px-3.5 max-[359px]:text-[14px] tablet:hidden"
+      >
         {cta.label}
       </Button>
     </header>
